@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&display=swap');
+
+:root {
+  --bg-color: #02060c;
+  --panel-bg: #040a12;
+  --cyan-bright: #00f0ff;
+  --cyan-dim: #0088aa;
+  --cyan-glow: rgba(0, 240, 255, 0.25);
+  --text-main: #8ab0cd;
+  --text-muted: #3a5870;
+  --font-mono: 'Fira Code', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ГОЛОВНИЙ ШЕЛЛ: Піднімаємо над фоном */
+.terminal-shell {
+  position: relative;
+  z-index: 10; /* Перекриває фонові вікна */
+  width: 95%;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding-top: 32px;
+  padding-bottom: 60px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* 1. ПЛАВНЕ ЗАВАНТАЖЕННЯ СТОРІНКИ */
+.page-boot-in {
+  animation: bootIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bootIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.98) translateY(10px);
+    filter: blur(4px) brightness(1.5);
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(0px) brightness(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0px) brightness(1);
+  }
+}
+
+/* 2. АНІМАЦІЯ ГЛІТЧ-ТЕКСТУ */
+.cyber-glitch-text {
+  position: relative;
+  display: inline-block;
+  color: #fff;
+  text-shadow: 0 0 8px var(--cyan-bright, #00f0ff);
+}
+
+.cyber-glitch-text:hover {
+  animation: textGlitch 0.3s ease infinite alternate;
+}
+
+@keyframes textGlitch {
+  0% {
+    text-shadow: 2px 0 #ff3366, -2px 0 #00f0ff;
+    transform: skew(0deg);
+  }
+  20% {
+    text-shadow: -2px 0 #ff3366, 2px 0 #00f0ff;
+    transform: skew(2deg);
+  }
+  40% {
+    text-shadow: 2px 0 #00f0ff, -2px 0 #ff3366;
+    transform: skew(-1deg);
+  }
+  100% {
+    text-shadow: 0 0 8px var(--cyan-bright, #00f0ff);
+    transform: skew(0deg);
+  }
+}
+
+.glitch-surname {
+  display: inline-block;
+  color: var(--cyan-bright, #00f0ff);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+  animation: textFlicker 3s infinite;
+}
+
+@keyframes textFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+  }
+  20%, 24%, 55% {
+    opacity: 0.8;
+    text-shadow: 2px 0 #ff3366, -2px 0 #00f0ff;
+  }
+}

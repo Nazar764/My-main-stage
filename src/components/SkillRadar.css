@@ -1,0 +1,81 @@
+.skill-radar-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  box-sizing: border-box;
+  overflow: visible; /* Дозволяє тултипу виходити за межі svg, якщо потрібно */
+}
+
+.radar-svg-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.radar-svg {
+  filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.3));
+  overflow: visible;
+}
+
+@keyframes radarFadeIn {
+  from { opacity: 0; transform: scale(0.8); transform-origin: center; }
+  to { opacity: 1; transform: scale(1); transform-origin: center; }
+}
+
+.radar-polygon-anim {
+  animation: radarFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.radar-label-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.58rem;
+  fill: var(--cyan-bright, #00f0ff);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.radar-point-node {
+  cursor: pointer;
+  transition: r 0.15s ease, fill 0.15s ease;
+}
+
+.radar-point-node:hover {
+  r: 8px;
+  fill: var(--cyan-bright, #00f0ff);
+  filter: drop-shadow(0 0 8px var(--cyan-bright, #00f0ff));
+}
+
+/* Тултип, що виринає безпосередньо біля курсора / точки */
+.cursor-radar-tooltip {
+  position: absolute;
+  background: rgba(0, 10, 20, 0.95);
+  border: 1px solid var(--cyan-bright, #00f0ff);
+  padding: 3px 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.6rem;
+  z-index: 100;
+  box-shadow: 0 0 10px rgba(0, 240, 255, 0.4);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.c-tooltip-name {
+  color: var(--cyan-bright, #00f0ff);
+  font-weight: bold;
+}
+
+.c-tooltip-val {
+  color: #fff;
+  background: rgba(0, 240, 255, 0.25);
+  padding: 1px 4px;
+}
