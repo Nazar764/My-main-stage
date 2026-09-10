@@ -39,9 +39,10 @@ export default function Home() {
   }, [lineIndex, charIndex]);
 
   return (
-    <main className="rpg-profile-container">
-      {/* LEFT COLUMN */}
-      <div className="rpg-left-column">
+    <section className="home-section">
+      <main className="rpg-profile-container">
+        {/* LEFT COLUMN */}
+        <div className="rpg-left-column">
         
         {/* Personal Data + Fixed Height Terminal */}
         <section className="rpg-panel personal-data-panel">
@@ -140,7 +141,8 @@ export default function Home() {
           </p>
         </section>
 
-      </div>
-    </main>
+        </div>
+      </main>
+    </section>
   );
 }

@@ -1,16 +1,14 @@
 /* ФОНОВИЙ ОВЕРЛЕЙ */
 .cyber-bg-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none; /* Пропускає кліки крізь фон на інтерфейс */
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
   z-index: 1;
   overflow: hidden;
 }
 
-/* Глітч сітка на фоні */
 .bg-glitch-grid {
   position: absolute;
   inset: 0;
@@ -24,21 +22,33 @@
 @keyframes bgFlicker {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 0.8; transform: scale(1.002); }
-  52% { opacity: 0.2; transform: translateY(-2px); } /* Легкий лаг */
+  52% { opacity: 0.2; transform: translateY(-2px); }
   54% { opacity: 0.7; transform: translateY(0); }
+}
+
+/* ФІКСОВАНИЙ ШАР ДЛЯ ПОП-АПІВ */
+.cyber-popups-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2; /* Менше за z-index: 10 у .terminal-shell, щоб бути під контентом */
+  overflow: hidden;
 }
 
 /* МІНІ-ВІКНА (POPUP) */
 .cyber-popup {
-  position: fixed;
+  position: fixed; /* Прив'язка чітко до екрана монітора */
   width: 220px;
-  background: rgba(5, 12, 20, 0.92);
+  max-width: 80vw;
+  background: rgba(5, 12, 20, 0.95);
   border: 1px solid var(--cyan-dim, #00f0ff);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
   font-family: var(--font-mono, monospace);
-  pointer-events: auto; /* Дозволяє закрити вікно кліком */
+  pointer-events: auto;
   animation: popupSpawn 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
-  z-index: 2;
 }
 
 @keyframes popupSpawn {
@@ -75,7 +85,6 @@
   color: #a0f0ff;
 }
 
-/* Спеціальний червоний стиль для вікна з ЧЕРЕПОМ */
 .popup-skull {
   border-color: #ff3366;
   box-shadow: 0 0 15px rgba(255, 51, 102, 0.3);
@@ -107,7 +116,6 @@
   font-weight: bold;
 }
 
-/* Стиль для Warning */
 .warning-content {
   display: flex;
   flex-direction: column;
@@ -140,7 +148,6 @@
   100% { width: 95%; }
 }
 
-/* Стиль для CMD */
 .cmd-content p {
   margin: 2px 0;
   font-size: 0.68rem;
@@ -150,22 +157,8 @@
   color: #ff3366;
 }
 
-.cyber-bg-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0; /* Опускаємо за контент */
-  overflow: hidden;
-}
-
-.cyber-popup {
-  position: absolute;
-  width: 210px;
-  background: rgba(5, 12, 20, 0.95);
-  border: 1px solid var(--cyan-dim, #00f0ff);
-  box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
-  font-family: var(--font-mono, monospace);
-  pointer-events: auto;
-  animation: popupSpawn 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
-  z-index: 1; /* Перебуває нижче інтерфейсних блоків */
+@media (max-width: 1200px) {
+  .cyber-popup {
+    display: none;
+  }
 }

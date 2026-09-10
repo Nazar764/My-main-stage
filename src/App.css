@@ -27,22 +27,27 @@ body {
   position: relative;
 }
 
-/* ГОЛОВНИЙ ШЕЛЛ: Піднімаємо над фоном */
+.app-viewport {
+  position: relative; /* Додано: точка відліку для Map */
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
 .terminal-shell {
   position: relative;
-  z-index: 10; /* Перекриває фонові вікна */
-  width: 95%;
-  max-width: 1700px;
+  z-index: 10;
+  width: 100%;
+  max-width: 1400px;
   margin: 0 auto;
-  padding-top: 32px;
-  padding-bottom: 60px;
+  padding: 16px 20px 60px;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-/* 1. ПЛАВНЕ ЗАВАНТАЖЕННЯ СТОРІНКИ */
 .page-boot-in {
   animation: bootIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -59,12 +64,11 @@ body {
   }
   100% {
     opacity: 1;
-    transform: scale(1) translateY(0);
-    filter: blur(0px) brightness(1);
+    transform: none; /* Виправлено: скидає контекст трансформації для fixed-багів */
+    filter: none;    /* Виправлено: скидає контекст фільтра для fixed-багів */
   }
 }
 
-/* 2. АНІМАЦІЯ ГЛІТЧ-ТЕКСТУ */
 .cyber-glitch-text {
   position: relative;
   display: inline-block;
@@ -95,20 +99,65 @@ body {
   }
 }
 
-.glitch-surname {
-  display: inline-block;
-  color: var(--cyan-bright, #00f0ff);
-  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
-  animation: textFlicker 3s infinite;
+.terminal-section {
+  margin-top: 30px;
+  margin-bottom: 30px;
+  padding: 20px;
+  border: 1px solid rgba(0, 255, 153, 0.25);
+  background: transparent;
 }
 
-@keyframes textFlicker {
-  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
-    opacity: 1;
-    text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
-  }
-  20%, 24%, 55% {
-    opacity: 0.8;
-    text-shadow: 2px 0 #ff3366, -2px 0 #00f0ff;
-  }
+.section-title {
+  color: #00ff99;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  margin-bottom: 15px;
+  font-family: monospace;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 15px;
+}
+
+.terminal-card {
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  background: transparent;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: 0.2s ease;
+}
+
+.terminal-card:hover {
+  border-color: #00ff99;
+  box-shadow: 0 0 8px rgba(0, 255, 153, 0.2);
+}
+
+.card-subtitle {
+  color: #00e5ff;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+  font-family: monospace;
+  border-bottom: 1px dashed rgba(0, 229, 255, 0.2);
+  padding-bottom: 4px;
+}
+
+.card-text {
+  color: #8ab4f8;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+
+.status-badge {
+  font-size: 0.65rem;
+  color: #00ff99;
+  background: rgba(0, 255, 153, 0.1);
+  border: 1px solid rgba(0, 255, 153, 0.3);
+  padding: 2px 6px;
+  align-self: flex-start;
+  font-family: monospace;
 }

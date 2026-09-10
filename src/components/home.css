@@ -1,11 +1,39 @@
+.home-section {
+  width: 100%;
+  min-height: calc(100vh - 130px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.glitch-surname {
+  display: inline-block;
+  color: var(--cyan-bright, #00f0ff);
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+  animation: textFlicker 3s infinite;
+}
+
+@keyframes textFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+  }
+  20%, 24%, 55% {
+    opacity: 0.8;
+    text-shadow: 2px 0 #ff3366, -2px 0 #00f0ff;
+  }
+}
+
 .rpg-profile-container {
   display: grid;
-  grid-template-columns: 1fr 320px; /* Звужена ліва колонка та стабільна права */
+  grid-template-columns: minmax(560px, 1.5fr) minmax(320px, 0.8fr);
   gap: 28px;
-  width: 100%;
-  max-width: 1100px; /* Центрує весь інтерфейс на екрані */
+  width: min(1400px, 100%);
   margin: 0 auto;
-  align-items: start; /* Відключаємо розтягування, щоб друк термінала не рухав фото */
+  align-items: start;
 }
 
 @media (max-width: 960px) {
@@ -309,3 +337,4 @@
   flex: 1; 
   height: 290px; /* Синхронізували висоту */
 }
+
