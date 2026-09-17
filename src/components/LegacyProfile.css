@@ -1,0 +1,281 @@
+/* ==========================================================================
+   1. ЗАГАЛЬНИЙ СТИЛЬ ТА СЕТКА (LAYOUT)
+   ========================================================================== */
+
+.legacy-profile {
+  padding: 12px 0 70px;
+}
+
+/* Головний контейнер сторінки */
+.rpg-profile-container {
+  display: grid;
+  /* МІНЯТИ ТУТ: мінімальна ширина лівої (560px) та правої (320px) колонок */
+  grid-template-columns: minmax(560px, 1.5fr) minmax(320px, 0.8fr);
+  gap: 28px; /* Відстань між колонками */
+  align-items: start;
+}
+
+.rpg-left-column,
+.rpg-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* Відстань між картками в колонці */
+}
+
+/* ==========================================================================
+   2. БАЗОВА ПАНЕЛЬ (КАРТКА)
+   ========================================================================== */
+
+.rpg-panel {
+  border: 1px solid var(--cyan-dim);
+  background: var(--panel-bg);
+  padding: 14px; /* Внутрішні відступи картки */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Заголовок картки ([ RADAR_SKILLS_MODULE ]) */
+.panel-header {
+  color: var(--cyan-bright);
+  font-size: 0.8rem; /* МІНЯТИ ТУТ: розмір шрифту заголовка */
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  border-bottom: 1px dashed rgba(0, 240, 255, 0.25);
+  padding-bottom: 6px;
+}
+
+/* Пунктирна внутрішня рамка під вміст */
+.placeholder-content {
+  border: 1px dashed rgba(0, 240, 255, 0.2);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-align: center;
+  padding: 8px;
+}
+
+/* ==========================================================================
+   3. ПАНЕЛЬ ПЕРСОНАЛЬНИХ ДАНИХ ТА ТЕРМІНАЛ
+   ========================================================================== */
+
+.personal-data-panel {
+  gap: 8px;
+}
+
+.personal-stats-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 3px 8px;
+  background: rgba(0, 240, 255, 0.02);
+  border-left: 2px solid var(--cyan-dim);
+}
+
+.stat-label {
+  color: var(--text-muted);
+  font-weight: 700;
+  min-width: 110px;
+}
+
+.stat-value {
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+.highlight-status {
+  color: var(--green-bright);
+  font-weight: 700;
+}
+
+.terminal-divider {
+  font-size: 0.65rem;
+  color: var(--cyan-dim);
+  text-align: center;
+  letter-spacing: 0.15em;
+}
+
+/* Чорне вікно консолі/термінала */
+.terminal-box {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(0, 240, 255, 0.3);
+  padding: 8px 10px;
+  height: 115px; /* МІНЯТИ ТУТ: висота вікна термінала */
+  overflow-y: auto;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.terminal-line {
+  color: var(--text-main);
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   4. СЕРЕДНІЙ РЯД (РАДАР ТА ФІЛОСОФІЯ)
+   ========================================================================== */
+
+.rpg-mid-row {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* БЛОК РАДАРА (САМЕ ТУТ МІНЯТИ РОЗМІРИ РАДАРА) */
+.radar-panel {
+  width: 380px;  /* МІНЯТИ ТУТ: збільште ширину, наприклад, до 380px або 400px */
+  height: 300px; /* МІНЯТИ ТУТ: збільште висоту, наприклад, до 280px або 300px */
+  flex-shrink: 0;
+}
+
+/* Блок з цитатою/філософією поруч з радаром */
+.philosophy-panel {
+  flex: 1;
+  height: 220px; /* МІНЯТИ ТУТ: висота має співпадати з radar-panel */
+}
+
+/* ==========================================================================
+   5. ПРАВА КОЛОНКА (ПОРТРЕТ ТА ІНФО ПЕРСОНАЖА)
+   ========================================================================== */
+
+.character-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--cyan-bright);
+  padding-bottom: 4px;
+}
+
+.character-name {
+  font-size: 1.5rem;
+  color: #fff;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+.character-sub {
+  font-size: 0.7rem;
+  color: var(--cyan-dim);
+}
+
+/* Рамка з зображенням персонажа */
+.portrait-frame {
+  position: relative;
+  height: 390px; /* МІНЯТИ ТУТ: висота картинки персонажа */
+  border: 1px solid var(--cyan-dim);
+  background: #000;
+  overflow: hidden;
+}
+
+.portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(0 0 10px var(--cyan-glow));
+}
+
+/* Анімація скануючої смуги на портреті */
+.scanline-effect {
+  position: absolute;
+  top: -5%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(0, 240, 255, 0.7);
+  box-shadow: 0 0 8px var(--cyan-bright);
+  z-index: 3;
+  animation: scanline 3.5s linear infinite; /* Швидкість анімації */
+}
+
+@keyframes scanline {
+  to {
+    top: 105%;
+  }
+}
+
+.crt-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0, 240, 255, 0.05), transparent 85%);
+  z-index: 2;
+}
+
+.lifespan-badge-corner {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 4;
+  background: #000;
+  border-top: 2px solid var(--cyan-bright);
+  border-left: 2px solid var(--cyan-bright);
+  padding: 3px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.lifespan-label {
+  font-size: 0.55rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.badge-number {
+  font-size: 1.2rem;
+  color: var(--cyan-bright);
+  line-height: 1;
+}
+
+.summary-text {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   6. АДАПТИВНІСТЬ (МЕДІА-ЗАПИТИ ДЛЯ МЕДІА ТА МОБІЛЬНИХ)
+   ========================================================================== */
+
+/* Планшети */
+@media (max-width: 960px) {
+  .rpg-profile-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Мобільні пристрої */
+@media (max-width: 640px) {
+  .rpg-mid-row {
+    flex-direction: column;
+  }
+  
+  .radar-panel {
+    width: 100%; /* На мобільних займає всю ширину */
+  }
+  
+  .stat-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .stat-value {
+    text-align: left;
+  }
+}

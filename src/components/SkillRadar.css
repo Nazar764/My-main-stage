@@ -6,8 +6,12 @@
   height: 100%;
   position: relative;
   box-sizing: border-box;
-  overflow: visible; /* Дозволяє тултипу виходити за межі svg, якщо потрібно */
+  overflow: visible; 
+  
 }
+
+
+
 
 .radar-svg-wrapper {
   position: relative;
@@ -22,6 +26,7 @@
 .radar-svg {
   filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.3));
   overflow: visible;
+  
 }
 
 @keyframes radarFadeIn {

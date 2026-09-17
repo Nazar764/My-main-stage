@@ -2,7 +2,7 @@ import './contact.css';
 
 export default function Contact() {
   return (
-    <footer className="contact-footer">
+    <footer className="contact-footer" id="contact">
       <div className="footer-main-row">
         <div className="info-col">
           <p>Phone: +380680942488</p>
