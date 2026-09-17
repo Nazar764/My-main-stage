@@ -19,7 +19,7 @@
   padding: 0;
 }
 
-body {
+html, body {
   background-color: var(--bg-color);
   color: var(--text-main);
   font-family: var(--font-mono);
@@ -30,7 +30,7 @@ body {
 }
 
 .app-viewport {
-  position: relative; /* Додано: точка відліку для Map */
+  position: relative;
   width: 100%;
   min-height: 100vh;
   display: flex;
@@ -44,7 +44,6 @@ body {
   max-width: 1400px;
   margin: 0 auto;
   padding: 16px 20px 60px;
-  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -66,8 +65,8 @@ body {
   }
   100% {
     opacity: 1;
-    transform: none; /* Виправлено: скидає контекст трансформації для fixed-багів */
-    filter: none;    /* Виправлено: скидає контекст фільтра для fixed-багів */
+    transform: none;
+    filter: none;
   }
 }
 

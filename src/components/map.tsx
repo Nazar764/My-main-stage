@@ -104,7 +104,7 @@ export default function Map() {
       {/* Ліва частина */}
       <div className="header-left-group">
         <div className="brand-badge">
-          <img src="/logo3.png" alt="System Logo" className="header-logo-img" />
+          
           <span className="brand-title">NAZAR</span>
         </div>
 
