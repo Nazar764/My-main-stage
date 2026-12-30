@@ -1,17 +1,16 @@
+
 /* ==========================================================================
-   1. ЗАГАЛЬНИЙ СТИЛЬ ТА СЕТКА (LAYOUT)
+   1. GENERAL LAYOUT
    ========================================================================== */
 
 .legacy-profile {
   padding: 12px 0 70px;
 }
 
-/* Головний контейнер сторінки */
 .rpg-profile-container {
   display: grid;
-  /* МІНЯТИ ТУТ: мінімальна ширина лівої (560px) та правої (320px) колонок */
   grid-template-columns: minmax(560px, 1.5fr) minmax(320px, 0.8fr);
-  gap: 28px; /* Відстань між колонками */
+  gap: 28px;
   align-items: start;
 }
 
@@ -19,33 +18,32 @@
 .rpg-right-column {
   display: flex;
   flex-direction: column;
-  gap: 16px; /* Відстань між картками в колонці */
+  gap: 16px;
 }
 
+
 /* ==========================================================================
-   2. БАЗОВА ПАНЕЛЬ (КАРТКА)
+   2. BASE PANEL
    ========================================================================== */
 
 .rpg-panel {
   border: 1px solid var(--cyan-dim);
   background: var(--panel-bg);
-  padding: 14px; /* Внутрішні відступи картки */
+  padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-/* Заголовок картки ([ RADAR_SKILLS_MODULE ]) */
 .panel-header {
   color: var(--cyan-bright);
-  font-size: 0.8rem; /* МІНЯТИ ТУТ: розмір шрифту заголовка */
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   border-bottom: 1px dashed rgba(0, 240, 255, 0.25);
   padding-bottom: 6px;
 }
 
-/* Пунктирна внутрішня рамка під вміст */
 .placeholder-content {
   border: 1px dashed rgba(0, 240, 255, 0.2);
   height: 100%;
@@ -59,8 +57,9 @@
   padding: 8px;
 }
 
+
 /* ==========================================================================
-   3. ПАНЕЛЬ ПЕРСОНАЛЬНИХ ДАНИХ ТА ТЕРМІНАЛ
+   3. PERSONAL DATA AND TERMINAL
    ========================================================================== */
 
 .personal-data-panel {
@@ -108,12 +107,11 @@
   letter-spacing: 0.15em;
 }
 
-/* Чорне вікно консолі/термінала */
 .terminal-box {
   background: rgba(0, 0, 0, 0.5);
   border: 1px solid rgba(0, 240, 255, 0.3);
   padding: 8px 10px;
-  height: 115px; /* МІНЯТИ ТУТ: висота вікна термінала */
+  height: 115px;
   overflow-y: auto;
   font-size: 0.76rem;
   line-height: 1.4;
@@ -127,8 +125,9 @@
   word-break: break-word;
 }
 
+
 /* ==========================================================================
-   4. СЕРЕДНІЙ РЯД (РАДАР ТА ФІЛОСОФІЯ)
+   4. RADAR AND PHILOSOPHY
    ========================================================================== */
 
 .rpg-mid-row {
@@ -137,21 +136,20 @@
   align-items: stretch;
 }
 
-/* БЛОК РАДАРА (САМЕ ТУТ МІНЯТИ РОЗМІРИ РАДАРА) */
 .radar-panel {
-  width: 380px;  /* МІНЯТИ ТУТ: збільште ширину, наприклад, до 380px або 400px */
-  height: 300px; /* МІНЯТИ ТУТ: збільште висоту, наприклад, до 280px або 300px */
+  width: 380px;
+  height: 300px;
   flex-shrink: 0;
 }
 
-/* Блок з цитатою/філософією поруч з радаром */
 .philosophy-panel {
   flex: 1;
-  height: 220px; /* МІНЯТИ ТУТ: висота має співпадати з radar-panel */
+  height: 220px;
 }
 
+
 /* ==========================================================================
-   5. ПРАВА КОЛОНКА (ПОРТРЕТ ТА ІНФО ПЕРСОНАЖА)
+   5. CHARACTER HEADER
    ========================================================================== */
 
 .character-header {
@@ -174,33 +172,660 @@
   color: var(--cyan-dim);
 }
 
-/* Рамка з зображенням персонажа */
+
+/* ==========================================================================
+   6. PORTRAIT FRAME
+   ========================================================================== */
+
 .portrait-frame {
   position: relative;
-  height: 390px; /* МІНЯТИ ТУТ: висота картинки персонажа */
+  height: 510px;
   border: 1px solid var(--cyan-dim);
   background: #000;
   overflow: hidden;
+  isolation: isolate;
+  cursor: crosshair;
+
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
+
+/* Default portrait */
 
 .portrait-img {
+  display: block;
+  position: relative;
+  z-index: 1;
+
   width: 100%;
   height: 100%;
+
   object-fit: cover;
+  object-position: center 18%;
+
   filter: drop-shadow(0 0 10px var(--cyan-glow));
+
+  transition:
+    filter 0.4s ease;
 }
 
-/* Анімація скануючої смуги на портреті */
+
+/* ==========================================================================
+   7. RGB GLITCH LAYERS
+   ========================================================================== */
+
+.portrait-glitch-layer {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center 18%;
+
+  opacity: 0;
+  pointer-events: none;
+
+  mix-blend-mode: screen;
+}
+
+.portrait-glitch-cyan {
+  filter:
+    grayscale(1)
+    sepia(1)
+    saturate(8)
+    hue-rotate(135deg)
+    contrast(1.5);
+}
+
+.portrait-glitch-magenta {
+  filter:
+    grayscale(1)
+    sepia(1)
+    saturate(10)
+    hue-rotate(285deg)
+    contrast(1.5);
+}
+
+.portrait-glitch-cyan {
+  animation: rgb-glitch-cyan 2.8s steps(1, end) infinite;
+}
+
+.portrait-glitch-magenta {
+  animation: rgb-glitch-magenta 3.2s steps(1, end) infinite;
+}
+
+@keyframes rgb-glitch-cyan {
+  0%, 76%, 80%, 100% {
+    opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0);
+  }
+
+  77% {
+    opacity: 0.6;
+    transform: translate(-5px, 0);
+    clip-path: inset(12% 0 66% 0);
+  }
+
+  78% {
+    opacity: 0.35;
+    transform: translate(4px, 1px);
+    clip-path: inset(48% 0 30% 0);
+  }
+
+  79% {
+    opacity: 0.55;
+    transform: translate(-3px, -1px);
+    clip-path: inset(76% 0 8% 0);
+  }
+}
+
+@keyframes rgb-glitch-magenta {
+  0%, 60%, 64%, 100% {
+    opacity: 0;
+    transform: translate(0, 0);
+    clip-path: inset(0);
+  }
+
+  61% {
+    opacity: 0.45;
+    transform: translate(4px, 0);
+    clip-path: inset(30% 0 52% 0);
+  }
+
+  62% {
+    opacity: 0.25;
+    transform: translate(-5px, 1px);
+    clip-path: inset(66% 0 15% 0);
+  }
+
+  63% {
+    opacity: 0.55;
+    transform: translate(3px, -1px);
+    clip-path: inset(8% 0 76% 0);
+  }
+}
+
+
+/* ==========================================================================
+   8. HORROR EYES OVERLAY
+   ========================================================================== */
+
+/*
+   The eyes are invisible by default.
+   They only appear when the user hovers over the portrait.
+*/
+
+.eyes-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+
+  overflow: hidden;
+}
+
+/* Show eye overlay */
+
+.portrait-frame:hover .eyes-overlay,
+.portrait-frame:focus-visible .eyes-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Left and right eye containers */
+
+.eyes-side {
+  position: absolute;
+  inset: 0;
+}
+
+/* Base eye */
+
+.watching-eye {
+  position: absolute;
+
+  display: block;
+
+  opacity: 0;
+
+  width: 64px;
+  height: 30px;
+
+  filter:
+    drop-shadow(0 0 5px rgba(0, 0, 0, 0.95))
+    drop-shadow(0 0 7px rgba(0, 240, 255, 0.18));
+
+  transition:
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.55s ease;
+
+  pointer-events: none;
+}
+
+/* Left eyes emerge from the left side */
+
+.eyes-side-left .watching-eye {
+  transform:
+    translateX(-140%)
+    scale(0.65)
+    rotate(var(--eye-tilt, 0deg));
+
+  transform-origin: left center;
+}
+
+/* Right eyes emerge from the right side */
+
+.eyes-side-right .watching-eye {
+  transform:
+    translateX(140%)
+    scale(0.65)
+    rotate(var(--eye-tilt, 0deg));
+
+  transform-origin: right center;
+}
+
+/* Eyes become visible on hover */
+
+.portrait-frame:hover .watching-eye,
+.portrait-frame:focus-visible .watching-eye {
+  opacity: 0.96;
+  transform:
+    translateX(0)
+    scale(1)
+    rotate(var(--eye-tilt, 0deg));
+}
+
+
+/* ==========================================================================
+   9. LEFT EYE POSITIONS
+   ========================================================================== */
+
+.eyes-side-left .watching-eye:nth-child(1) {
+  top: 7%;
+  left: -5px;
+  width: 66px;
+  height: 31px;
+  --eye-tilt: -9deg;
+  transition-delay: 0.05s;
+}
+
+.eyes-side-left .watching-eye:nth-child(2) {
+  top: 17%;
+  left: 17px;
+  width: 52px;
+  height: 25px;
+  --eye-tilt: 8deg;
+  transition-delay: 0.12s;
+}
+
+.eyes-side-left .watching-eye:nth-child(3) {
+  top: 28%;
+  left: -8px;
+  width: 78px;
+  height: 35px;
+  --eye-tilt: -5deg;
+  transition-delay: 0.19s;
+}
+
+.eyes-side-left .watching-eye:nth-child(4) {
+  top: 39%;
+  left: 23px;
+  width: 49px;
+  height: 23px;
+  --eye-tilt: 7deg;
+  transition-delay: 0.26s;
+}
+
+.eyes-side-left .watching-eye:nth-child(5) {
+  top: 51%;
+  left: -4px;
+  width: 73px;
+  height: 33px;
+  --eye-tilt: 3deg;
+  transition-delay: 0.14s;
+}
+
+.eyes-side-left .watching-eye:nth-child(6) {
+  top: 64%;
+  left: 15px;
+  width: 55px;
+  height: 27px;
+  --eye-tilt: -8deg;
+  transition-delay: 0.31s;
+}
+
+.eyes-side-left .watching-eye:nth-child(7) {
+  top: 77%;
+  left: -5px;
+  width: 79px;
+  height: 34px;
+  --eye-tilt: 6deg;
+  transition-delay: 0.22s;
+}
+
+.eyes-side-left .watching-eye:nth-child(8) {
+  top: 89%;
+  left: 17px;
+  width: 50px;
+  height: 24px;
+  --eye-tilt: -4deg;
+  transition-delay: 0.38s;
+}
+
+
+/* ==========================================================================
+   10. RIGHT EYE POSITIONS
+   ========================================================================== */
+
+.eyes-side-right .watching-eye:nth-child(1) {
+  top: 9%;
+  right: -6px;
+  width: 72px;
+  height: 32px;
+  --eye-tilt: 8deg;
+  transition-delay: 0.16s;
+}
+
+.eyes-side-right .watching-eye:nth-child(2) {
+  top: 20%;
+  right: 18px;
+  width: 53px;
+  height: 25px;
+  --eye-tilt: -7deg;
+  transition-delay: 0.08s;
+}
+
+.eyes-side-right .watching-eye:nth-child(3) {
+  top: 31%;
+  right: -7px;
+  width: 81px;
+  height: 36px;
+  --eye-tilt: 5deg;
+  transition-delay: 0.24s;
+}
+
+.eyes-side-right .watching-eye:nth-child(4) {
+  top: 43%;
+  right: 22px;
+  width: 48px;
+  height: 23px;
+  --eye-tilt: -8deg;
+  transition-delay: 0.34s;
+}
+
+.eyes-side-right .watching-eye:nth-child(5) {
+  top: 54%;
+  right: -5px;
+  width: 69px;
+  height: 31px;
+  --eye-tilt: -4deg;
+  transition-delay: 0.18s;
+}
+
+.eyes-side-right .watching-eye:nth-child(6) {
+  top: 67%;
+  right: 15px;
+  width: 57px;
+  height: 26px;
+  --eye-tilt: 7deg;
+  transition-delay: 0.29s;
+}
+
+.eyes-side-right .watching-eye:nth-child(7) {
+  top: 79%;
+  right: -5px;
+  width: 76px;
+  height: 34px;
+  --eye-tilt: -6deg;
+  transition-delay: 0.1s;
+}
+
+.eyes-side-right .watching-eye:nth-child(8) {
+  top: 90%;
+  right: 19px;
+  width: 51px;
+  height: 24px;
+  --eye-tilt: 5deg;
+  transition-delay: 0.4s;
+}
+
+
+/* ==========================================================================
+   11. EYE SHAPE AND DETAILS
+   ========================================================================== */
+
+.eye-white {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      #f1f1e9 0%,
+      #d2d5cd 55%,
+      #737e7b 100%
+    );
+
+  clip-path: polygon(
+    0% 50%,
+    15% 24%,
+    35% 8%,
+    50% 3%,
+    65% 8%,
+    85% 24%,
+    100% 50%,
+    85% 76%,
+    65% 92%,
+    50% 97%,
+    35% 92%,
+    15% 76%
+  );
+
+  box-shadow:
+    inset 0 0 8px rgba(0, 0, 0, 0.8),
+    0 0 10px rgba(0, 240, 255, 0.2);
+}
+
+/* Iris */
+
+.eye-iris {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 34%;
+  height: 76%;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #020507 0%,
+      #050c10 28%,
+      #142c32 43%,
+      #45636a 56%,
+      #162a2e 70%,
+      #050808 100%
+    );
+
+  border: 1px solid rgba(0, 0, 0, 0.8);
+
+  transform: translate(-50%, -50%);
+
+  box-shadow:
+    0 0 4px rgba(0, 0, 0, 0.9),
+    inset 0 0 5px #000;
+}
+
+/* Pupils */
+
+.eye-pupil {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 46%;
+  height: 72%;
+
+  background: #000;
+
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+/* Small light reflection */
+
+.eye-glint {
+  position: absolute;
+
+  top: 27%;
+  left: 57%;
+
+  width: 9%;
+  aspect-ratio: 1;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  border-radius: 50%;
+
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+/* Eyes on the left look inward */
+
+.eyes-side-left .eye-iris {
+  left: 59%;
+}
+
+/* Eyes on the right look inward */
+
+.eyes-side-right .eye-iris {
+  left: 41%;
+}
+
+.eyes-side-right .eye-glint {
+  left: 33%;
+}
+
+/* Subtle eyelid details */
+
+.watching-eye::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+
+  border-top: 2px solid rgba(0, 0, 0, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.65);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   12. EYE BLINKING
+   ========================================================================== */
+
+/* Only some eyes blink. This makes the effect less mechanical. */
+
+.portrait-frame:hover .watching-eye:nth-child(3n) .eye-white,
+.portrait-frame:focus-visible .watching-eye:nth-child(3n) .eye-white {
+  animation: eye-blink 6.2s ease-in-out infinite;
+}
+
+.portrait-frame:hover .eyes-side-right .watching-eye:nth-child(2n) .eye-white,
+.portrait-frame:focus-visible .eyes-side-right .watching-eye:nth-child(2n) .eye-white {
+  animation-delay: 1.7s;
+}
+
+@keyframes eye-blink {
+  0%, 95%, 100% {
+    transform: scaleY(1);
+  }
+
+  97% {
+    transform: scaleY(0.06);
+  }
+
+  98% {
+    transform: scaleY(1);
+  }
+}
+
+
+/* ==========================================================================
+   13. PORTRAIT ZOOM AND FRAME EFFECT
+   ========================================================================== */
+
+.portrait-frame:hover,
+.portrait-frame:focus-visible {
+  border-color: var(--cyan-bright);
+
+  box-shadow:
+    0 0 0 1px rgba(0, 240, 255, 0.12),
+    0 0 16px rgba(0, 240, 255, 0.25),
+    inset 0 0 25px rgba(0, 240, 255, 0.08);
+}
+
+.portrait-frame:hover .portrait-img,
+.portrait-frame:focus-visible .portrait-img {
+  filter:
+    drop-shadow(0 0 15px var(--cyan-glow))
+    brightness(1.08);
+}
+
+
+/* ==========================================================================
+   14. CRT OVERLAY
+   ========================================================================== */
+
+.crt-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 4;
+
+  pointer-events: none;
+
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.09) 0px,
+      rgba(0, 0, 0, 0.09) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle,
+      rgba(0, 240, 255, 0.05),
+      transparent 85%
+    );
+
+  opacity: 0.5;
+
+  mix-blend-mode: screen;
+}
+
+
+/* ==========================================================================
+   15. SCANLINE
+   ========================================================================== */
+
 .scanline-effect {
   position: absolute;
+
   top: -5%;
   left: 0;
+
   width: 100%;
-  height: 3px;
+  height: 2px;
+
+  z-index: 5;
+
+  opacity: 0;
+
   background: rgba(0, 240, 255, 0.7);
-  box-shadow: 0 0 8px var(--cyan-bright);
-  z-index: 3;
-  animation: scanline 3.5s linear infinite; /* Швидкість анімації */
+
+  box-shadow:
+    0 0 8px var(--cyan-bright),
+    0 0 15px var(--cyan-glow);
+
+  pointer-events: none;
+}
+
+.portrait-frame:hover .scanline-effect,
+.portrait-frame:focus-visible .scanline-effect {
+  opacity: 1;
+  animation: scanline 3.5s linear infinite;
 }
 
 @keyframes scanline {
@@ -209,22 +834,26 @@
   }
 }
 
-.crt-overlay {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, rgba(0, 240, 255, 0.05), transparent 85%);
-  z-index: 2;
-}
+
+/* ==========================================================================
+   16. LIFESPAN BADGE
+   ========================================================================== */
 
 .lifespan-badge-corner {
   position: absolute;
+
   bottom: 0;
   right: 0;
-  z-index: 4;
+
+  z-index: 6;
+
   background: #000;
+
   border-top: 2px solid var(--cyan-bright);
   border-left: 2px solid var(--cyan-bright);
+
   padding: 3px 8px;
+
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -242,40 +871,70 @@
   line-height: 1;
 }
 
+
+/* ==========================================================================
+   17. CHARACTER SUMMARY
+   ========================================================================== */
+
 .summary-text {
   margin: 0;
   font-size: 0.74rem;
   color: var(--text-muted);
+  line-height: 1.65;
 }
 
+.summary-text strong {
+  color: var(--cyan-bright);
+  font-weight: 600;
+}
+
+
 /* ==========================================================================
-   6. АДАПТИВНІСТЬ (МЕДІА-ЗАПИТИ ДЛЯ МЕДІА ТА МОБІЛЬНИХ)
+   18. RESPONSIVE DESIGN
    ========================================================================== */
 
-/* Планшети */
 @media (max-width: 960px) {
   .rpg-profile-container {
     grid-template-columns: 1fr;
   }
 }
 
-/* Мобільні пристрої */
 @media (max-width: 640px) {
   .rpg-mid-row {
     flex-direction: column;
   }
-  
+
   .radar-panel {
-    width: 100%; /* На мобільних займає всю ширину */
+    width: 100%;
   }
-  
+
   .stat-row {
     align-items: flex-start;
     flex-direction: column;
     gap: 2px;
   }
-  
+
   .stat-value {
     text-align: left;
   }
+
+  .portrait-frame {
+    height: 460px;
+  }
+}
+
+
+/* ==========================================================================
+   19. REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait-img,
+  .portrait-glitch-layer,
+  .watching-eye,
+  .eyes-overlay {
+    transition: none !important;
+    animation: none !important;
+  }
+
 }

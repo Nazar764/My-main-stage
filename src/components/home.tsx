@@ -64,7 +64,7 @@ export default function Home(): ReactElement {
         )}
 
         <div className={`hero-content hero-content-${phase}`}>
-          <div className="hero-kicker">NAZAR.SYS // KERNEL_v2.06</div>
+          <div className="hero-kicker">NAZAR // KERNEL_v2.06</div>
 
           <div className="hero-status-row">
             <span className="status-dot" />
@@ -81,8 +81,8 @@ export default function Home(): ReactElement {
             {!isTypingDone && <span className="typing-caret" aria-hidden="true">|</span>}
           </h1>
 
-          <p className="hero-subtitle">FULL-STACK WEB DEVELOPER / <span className="random-glitch-word">SYSTEMS</span> THINKER</p>
-          <p className="hero-copy">I build precise, resilient interfaces and web systems with a terminal-first mindset.</p>
+          <p className="hero-subtitle">FULL-STACK WEB DEVELOPER</p>
+          <p className="hero-copy">I create precise, reliable interfaces and web systems.</p>
 
           <div className="hero-actions">
             <a href="#projects" className="terminal-action">[ VIEW_PROJECTS ]</a>
